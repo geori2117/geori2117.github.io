@@ -288,3 +288,16 @@ p { margin: 0 0 1rem; }
 }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Défilement doux vers les sections (« Sur cette page ») ----------
+   Clic sur un lien de section : la page glisse vers le bas ou vers le haut au lieu de sauter.
+   Le titre de la section d'arrivée s'éclaire brièvement. */
+.band { scroll-margin-top: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .band:target > h2 { animation: section-arrive 1.8s ease-out; }
+}
+@keyframes section-arrive {
+  0%, 35% { color: var(--river); }
+  100% { color: var(--ink); }
+}
