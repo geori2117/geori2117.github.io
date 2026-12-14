@@ -270,3 +270,21 @@ p { margin: 0 0 1rem; }
 
 /* Texte réservé aux lecteurs d'écran */
 .visually-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Transition entre les pages ----------
+   Navigateurs récents (Chrome, Edge, Safari 18.2+) : fondu enchaîné natif, l'en-tête reste en place.
+   Autres navigateurs (Firefox) : simple apparition en fondu du contenu à l'arrivée sur la page.
+   Désactivé si la personne a demandé à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out 0.18s ease-in both; }
+  ::view-transition-new(root) { animation: page-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  ::view-transition-group(site-header) { animation-duration: 0s; }
+
+  @supports not (view-transition-name: none) {
+    main, .site-footer { animation: page-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
